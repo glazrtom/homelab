@@ -21,12 +21,22 @@ ingress:
 
 excalidash:
   fullnameOverride: excalidash
+  image:
+    backend:
+      repository: zimengxiong/excalidash-backend
+      tag: 0.7.0
+    frontend:
+      repository: zimengxiong/excalidash-frontend
+      tag: 0.7.0
   secrets:
     existingSecret: excalidash-secrets
   database:
     provider: postgresql
   postgresql:
     enabled: true
+    image:
+      repository: docker.io/library/postgres
+      tag: 17-alpine
     auth:
       existingSecret: excalidash-secrets
     persistence:
