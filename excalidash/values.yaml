@@ -36,7 +36,7 @@ excalidash:
     enabled: true
     image:
       repository: docker.io/library/postgres
-      tag: 17-alpine
+      tag: 19-alpine
     auth:
       existingSecret: excalidash-secrets
     persistence:
