@@ -106,7 +106,7 @@ sonarr:
     port: 8989
   image:
     repository: linuxserver/sonarr
-    tag: "4.0.20"
+    tag: "176"
   ingress:
     enabled: true
     external: true
