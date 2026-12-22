@@ -25,7 +25,7 @@ prowlarr:
     port: 9696
   image:
     repository: linuxserver/prowlarr
-    tag: "3.1.0"
+    tag: "3.2.1"
   ingress:
     enabled: true
     external: true
