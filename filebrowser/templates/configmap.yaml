@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: filebrowser-config
+  namespace: {{ include "lib.namespace" . }}
+data:
+  config.yaml: |
+    http:
+      port: {{ .Values.app.port }}
+    server:
+      cacheDir: /data/cache
+      disablePreviews: true
+      disableUpdateCheck: true
+      database:
+        path: /data/database.sqlite
+      sources:
+        - path: {{ .Values.volumes.media.mountPath }}
+          name: Media
+          config:
+            defaultEnabled: true
+    auth:
+      methods:
+        noauth: true
+    userDefaults:
+      fileLoading:
+        uploadChunkSizeMb: 10

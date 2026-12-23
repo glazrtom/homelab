@@ -101,6 +101,10 @@ gatedApps:
     name: Calibre
     prefix: calibre
     groups: [homelab-users]
+  - slug: filebrowser
+    name: Files
+    prefix: files
+    users: [glazrtom]
   - slug: rallly
     name: Rallly
     prefix: rallly
