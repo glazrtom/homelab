@@ -1,8 +1,0 @@
-apiVersion: v2
-name: filebrowser
-description: A Helm chart for FileBrowser Quantum
-version: 0.1.0
-dependencies:
-  - name: lib
-    version: 0.1.0
-    repository: file://../lib
