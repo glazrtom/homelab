@@ -137,6 +137,16 @@ spec:
           labels: { severity: warning }
           annotations:
             summary: "{{ "{{" }} $labels.namespace {{ "}}" }}/{{ "{{" }} $labels.pod {{ "}}" }} ({{ "{{" }} $labels.container {{ "}}" }}) was OOMKilled"
+        - alert: ContainerProcessOOMKilled
+          # Catches a child process killed while the container's main process survives
+          # (e.g. s6-supervised images): no restart, so ContainerOOMKilled stays silent.
+          expr: |
+            max by (namespace, pod, container) (
+              increase(container_oom_events_total{container!=""}[15m])
+            ) > 0
+          labels: { severity: warning }
+          annotations:
+            summary: "{{ "{{" }} $labels.namespace {{ "}}" }}/{{ "{{" }} $labels.pod {{ "}}" }} ({{ "{{" }} $labels.container {{ "}}" }}) had a process OOM-killed"
         - alert: ContainerCPUThrottlingHigh
           # A mostly-idle container (<1 CFS period/s runnable, i.e. active <10% of wall
           # time - a once-a-minute curl heartbeat, a low-frequency scrape) clips its one
