@@ -45,7 +45,7 @@ prowlarr:
     limits:
       memory: 256Mi
   vpn:
-    image: qmcgaw/gluetun:v3.41.3
+    image: qmcgaw/gluetun:v3.41.4
     env:
       VPN_SERVICE_PROVIDER: windscribe
       VPN_TYPE: openvpn
