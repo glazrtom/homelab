@@ -116,9 +116,9 @@ sonarr:
   resources:
     requests:
       cpu: 20m
-      memory: 256Mi
+      memory: 512Mi
     limits:
-      memory: 256Mi
+      memory: 512Mi
   volumes:
     config:
       create: true

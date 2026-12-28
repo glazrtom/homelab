@@ -283,8 +283,8 @@ kube-prometheus-stack:
       scrapeInterval: 60s
       priorityClassName: homelab-monitoring
       resources:
-        requests: { cpu: 200m, memory: 768Mi }
-        limits: { cpu: 500m, memory: 768Mi }
+        requests: { cpu: 200m, memory: 1Gi }
+        limits: { cpu: 500m, memory: 1Gi }
       # retention is the target; retentionSize is the disk guard that caps growth
       # before the 20Gi PVC below fills. ~0.45GB/day at ~93k series needs ~13GiB
       # for 31d. If series grow, retentionSize starts deleting early and
