@@ -2,8 +2,13 @@ namespace: calibre
 
 image:
   repository: crocodilestick/calibre-web-automated
-  tag: "v4.0.8"
+  tag: "v5.0.0"
   pullPolicy: IfNotPresent
+
+# One worker, as in 4.x; each extra one costs ~150Mi idle.
+extraEnv:
+  - name: CWA_WEB_WORKERS
+    value: "1"
 
 app:
   name: calibre
@@ -39,10 +44,10 @@ emptyDirVolumes:
 resources:
   requests:
     cpu: 50m
-    memory: 256Mi
+    memory: 512Mi
   limits:
     cpu: 500m
-    memory: 256Mi
+    memory: 512Mi
 
 probes:
   readinessProbe:
