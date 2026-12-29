@@ -83,7 +83,7 @@
         "linuxserver/prowlarr"
       ],
       "versioning": "loose",
-      "allowedVersions": "/^\\d+(\\.\\d+)*$/"
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/"
     },
     {
       "description": "Point linuxserver wrapper images at the upstream app repo so PR bodies show the app's own changelog, not the container build notes.",
