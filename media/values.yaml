@@ -47,6 +47,8 @@ prowlarr:
   vpn:
     image: qmcgaw/gluetun:v3.41.4
     env:
+      # Unused with DNS_KEEP_NAMESERVER, and leaving it on deadlocks 3.41.4 at startup.
+      DNS_SERVER: "off"
       VPN_SERVICE_PROVIDER: windscribe
       VPN_TYPE: openvpn
       SERVER_REGIONS: Czech Republic
