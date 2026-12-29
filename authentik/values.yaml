@@ -193,6 +193,8 @@ authentik:
     priorityClassName: homelab-authentik
     # Reflected from this namespace into excalidash too - see generate-secret.sh.
     env:
+      - name: AUTHENTIK_WEB__BASE_URL
+        value: https://auth.glazrtom.cz
       - name: EXCALIDASH_OIDC_CLIENT_SECRET
         valueFrom:
           secretKeyRef:
